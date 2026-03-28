@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA WATCHES - Luxury Collections | Official Collections Page</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Popper.js for Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --light-gold: #F0E68C;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --light-gray: #2a2a2a;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-gold);
+        }
+
+        /* ===== HEADER/NAVBAR ===== */
+        .navbar {
+            background: rgba(10, 10, 10, 0.95) !important;
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 9999;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(0, 0, 0, 0.98) !important;
+            box-shadow: 0 5px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--black);
+            animation: rotateLogo 8s linear infinite;
+        }
+
+        @keyframes rotateLogo {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .brand-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), var(--white));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text span {
+            color: var(--gold);
+            -webkit-text-fill-color: var(--gold);
+        }
+
+        /* Navbar Links */
+        .navbar-nav .nav-item {
+            margin: 0 10px;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 0 !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--gold) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Navbar Icons */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons a {
+            color: var(--white);
+            font-size: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-icons a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #dc3545;
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Mobile Menu Button */
+        .navbar-toggler {
+            border: 2px solid var(--gold) !important;
+            padding: 8px 12px !important;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(212, 175, 55, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .collection-header {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.pexels.com/photos/6266102/pexels-photo-6266102.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 76px;
+            position: relative;
+        }
+
+        .collection-header-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .collection-header-subtitle {
+            color: var(--gold);
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s;
+        }
+
+        .collection-header h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s 0.3s both;
+        }
+
+        .collection-header .gold-text {
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .collection-header p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ddd;
+            animation: fadeInUp 1s 0.6s both;
+        }
+
+        .breadcrumb {
+            justify-content: center;
+            margin-top: 20px;
+            animation: fadeInUp 1s 0.9s both;
+        }
+
+        .breadcrumb-item {
+            color: #aaa;
+        }
+
+        .breadcrumb-item a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--white);
+        }
+
+        .breadcrumb-item + .breadcrumb-item::before {
+            color: var(--gold);
+        }
+
+        /* ===== COLLECTION INTRO ===== */
+        .collection-intro {
+            padding: 80px 0;
+            background: var(--black);
+        }
+
+        .intro-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+
+        .intro-text h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text .gold-text {
+            color: var(--gold);
+        }
+
+        .intro-text p {
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+
+        .collection-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== FEATURED COLLECTION ===== */
+        .featured-collection {
+            padding: 60px 0;
+            background: var(--dark-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .section-title p {
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        /* Collection Cards */
+        .collection-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            height: 400px;
+            cursor: pointer;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .collection-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .collection-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .collection-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .collection-card:hover .collection-overlay {
+            background: linear-gradient(to top, rgba(212,175,55,0.3), rgba(0,0,0,0.5));
+        }
+
+        .collection-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .collection-overlay h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease 0.1s;
+        }
+
+        .collection-card:hover .collection-overlay h3 {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .collection-overlay p {
+            color: #ddd;
+            margin-bottom: 15px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease 0.2s;
+        }
+
+        .collection-card:hover .collection-overlay p {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .collection-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease 0.3s;
+            display: inline-block;
+        }
+
+        .collection-card:hover .collection-link {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .collection-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .collection-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* ===== COLLECTION SHOWCASE ===== */
+        .collection-showcase {
+            padding: 80px 0;
+            background: var(--black);
+        }
+
+        .showcase-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .showcase-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .showcase-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .showcase-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        .showcase-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .showcase-item:hover .showcase-info {
+            transform: translateY(0);
+        }
+
+        .showcase-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .showcase-info p {
+            color: var(--gold);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .showcase-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        /* ===== LUXURY COLLECTION ===== */
+        .luxury-collection {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .luxury-collection::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .luxury-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .luxury-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .luxury-content h2 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .luxury-content .gold-text {
+            color: var(--gold);
+        }
+
+        .luxury-content p {
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .luxury-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .luxury-features li {
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .luxury-features i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        .luxury-img {
+            width: 100%;
+            border-radius: 15px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ===== SPORTS COLLECTION ===== */
+        .sports-collection {
+            padding: 80px 0;
+            background: var(--dark-gray);
+        }
+
+        .sports-card {
+            background: var(--black);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .sports-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .sports-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        .sports-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .sports-card p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .sports-features {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .sports-features li {
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+
+        .sports-features i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        .sports-price {
+            font-size: 2rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .btn-collection {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-collection:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* ===== SMART COLLECTION ===== */
+        .smart-collection {
+            padding: 80px 0;
+            background: var(--black);
+        }
+
+        .smart-card {
+            background: linear-gradient(145deg, var(--dark-gray), var(--black));
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .smart-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .smart-img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .smart-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .smart-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .spec-badge {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .smart-price {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        /* ===== LIMITED EDITION ===== */
+        .limited-edition {
+            padding: 80px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)),
+                        url('https://images.pexels.com/photos/691046/pexels-photo-691046.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .limited-card {
+            background: rgba(26, 26, 26, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--gold);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .limited-number {
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .limited-card h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .limited-card .price {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .countdown-label {
+            color: #aaa;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .btn-limited {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-limited:hover {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+
+        /* ===== COLLECTION SWIPER ===== */
+        .collection-swiper {
+            padding: 60px 0;
+            background: var(--dark-gray);
+        }
+
+        .swiper {
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        .swiper-slide {
+            text-align: center;
+            background: var(--black);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .swiper-slide:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        .slide-info {
+            padding: 20px;
+        }
+
+        .slide-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .slide-info p {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .swiper-button-prev,
+        .swiper-button-next {
+            color: var(--gold) !important;
+        }
+
+        .swiper-pagination-bullet {
+            background: var(--gold) !important;
+        }
+
+        /* ===== COLLECTION GRID ===== */
+        .collection-grid-section {
+            padding: 80px 0;
+            background: var(--black);
+        }
+
+        .grid-filters {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .grid-filter-btn {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 25px;
+            margin: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 30px;
+        }
+
+        .grid-filter-btn:hover,
+        .grid-filter-btn.active {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .grid-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .grid-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .grid-item:hover .grid-overlay {
+            opacity: 1;
+        }
+
+        .grid-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .grid-overlay p {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            text-align: center;
+        }
+
+        .newsletter-section h2 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 15px;
+        }
+
+        .newsletter-section p {
+            font-size: 1.1rem;
+            color: var(--black);
+            margin-bottom: 30px;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 15px 30px;
+            background: var(--black);
+            color: var(--gold);
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--dark-gray);
+            transform: translateY(-2px);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--black);
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-widget {
+            margin-bottom: 40px;
+        }
+
+        .footer-widget h3 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            color: #aaa;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact i {
+            color: var(--gold);
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: #aaa;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast-notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            transform: translateX(400px);
+            transition: all 0.5s ease;
+            z-index: 9999;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .showcase-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .collection-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: var(--black);
+                padding: 20px;
+                border-radius: 10px;
+                margin-top: 15px;
+                border: 1px solid rgba(212, 175, 55, 0.2);
+            }
+
+            .navbar-nav .nav-item {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .nav-icons {
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            .collection-header h1 {
+                font-size: 3.5rem;
+            }
+
+            .showcase-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .luxury-content h2 {
+                font-size: 3rem;
+            }
+
+            .collection-stats {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .collection-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .collection-header p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-item.large {
+                grid-column: auto;
+                grid-row: auto;
+            }
+
+            .countdown {
+                flex-wrap: wrap;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+
+            .collection-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .collection-header h1 {
+                font-size: 2rem;
+            }
+
+            .tab-btn {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+
+            .grid-filter-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+            .limited-card {
+                padding: 20px;
+            }
+
+            .limited-card h2 {
+                font-size: 2rem;
+            }
+
+            .countdown-value {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-notification" id="toastNotification">
+        <i class="fas fa-check-circle me-2"></i>
+        <span id="toastMessage">Welcome to Collections!</span>
+    </div>
+
+ <!-- NAVBAR START -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="logo-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <span class="brand-text">AURA<span>WATCHES</span></span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="product.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="features.html">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="collection.html">collection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="store.html">Stores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <div class="nav-icons">
+                   
+                    <a href="#" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                   
+                </div> 
+            </div>
+        </div>
+    </nav>
+    <!-- NAVBAR END -->
+
+    <!-- COLLECTION HEADER START -->
+    <section class="collection-header" id="home">
+        <div class="collection-header-content">
+            <div class="collection-header-subtitle">DISCOVER OUR</div>
+            <h1>EXQUISITE <span class="gold-text">COLLECTIONS</span></h1>
+            <p>Curated timepieces that define elegance, precision, and luxury for every connoisseur</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Collections</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+    <!-- COLLECTION HEADER END -->
+
+    <!-- COLLECTION INTRO START -->
+    <section class="collection-intro">
+        <div class="container">
+            <div class="intro-text" data-aos="fade-up">
+                <h2>THE ART OF <span class="gold-text">TIMELESS</span> ELEGANCE</h2>
+                <p>Each collection at AURA WATCHES tells a unique story of craftsmanship, innovation, and luxury. From classic elegance to modern sophistication, discover the perfect timepiece that resonates with your style.</p>
+            </div>
+
+            <div class="collection-stats">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Unique Collections</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Luxury Models</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- COLLECTION INTRO END -->
+
+    <!-- FEATURED COLLECTIONS START -->
+    <section class="featured-collection" id="collections">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>FEATURED <span class="gold-text">COLLECTIONS</span></h2>
+                <p>Explore our most sought-after watch collections</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="collection-card">
+                        <img src="images/andreas160578-mens-watch-2157350_1920.jpg">
+                        <span class="collection-tag">Best Seller</span>
+                        <div class="collection-overlay">
+                            <h3>ROYAL COLLECTION</h3>
+                            <p>24K Gold | Swiss Movement | Limited Edition</p>
+                            <a href="#" class="collection-link">Explore Collection <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="collection-card">
+                        <img src="images/luxury 4.jpg">
+                        <span class="collection-tag">New</span>
+                        <div class="collection-overlay">
+                            <h3>SPORT ELITE</h3>
+                            <p>Titanium | Chronograph | 200m Water Resistant</p>
+                            <a href="#" class="collection-link">Explore Collection <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="collection-card" style="height: 300px;">
+                        <img src="https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Smart Tech">
+                        <div class="collection-overlay">
+                            <h3>SMART TECH</h3>
+                            <p>Latest Technology | Health Tracking</p>
+                            <a href="#" class="collection-link">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="collection-card" style="height: 300px;">
+                        <img src="https://images.pexels.com/photos/267394/pexels-photo-267394.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Classic Elegance">
+                        <div class="collection-overlay">
+                            <h3>CLASSIC ELEGANCE</h3>
+                            <p>Leather Strap | Minimalist Design</p>
+                            <a href="#" class="collection-link">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="collection-card" style="height: 300px;">
+                        <img src="https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Diamond Luxe">
+                        <div class="collection-overlay">
+                            <h3>DIAMOND LUXE</h3>
+                            <p>Diamond Set | Limited Edition</p>
+                            <a href="#" class="collection-link">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FEATURED COLLECTIONS END -->
+
+   
+
+  
+
+    <!-- SPORTS COLLECTION START -->
+    <section class="sports-collection">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>SPORTS <span class="gold-text">COLLECTION</span></h2>
+                <p>Built for champions, designed for performance</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="sports-card">
+                        <div class="sports-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h3>DIVER'S PRO</h3>
+                        <p>Professional dive watches with 300m water resistance</p>
+                        <ul class="sports-features">
+                            <li><i class="fas fa-check"></i> Helium Escape Valve</li>
+                            <li><i class="fas fa-check"></i> Unidirectional Bezel</li>
+                            <li><i class="fas fa-check"></i> Luminous Markers</li>
+                        </ul>
+                        <div class="sports-price">Starting at Rs 45,000</div>
+                        <a href="#" class="btn-collection">Explore</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="sports-card">
+                        <div class="sports-icon">
+                            <i class="fas fa-stopwatch"></i>
+                        </div>
+                        <h3>RACING CHRONO</h3>
+                        <p>Precision chronographs for motorsport enthusiasts</p>
+                        <ul class="sports-features">
+                            <li><i class="fas fa-check"></i> Tachymeter Bezel</li>
+                            <li><i class="fas fa-check"></i> 1/10th Second Chronograph</li>
+                            <li><i class="fas fa-check"></i> Carbon Fiber Dial</li>
+                        </ul>
+                        <div class="sports-price">Starting at Rs 65,000</div>
+                        <a href="#" class="btn-collection">Explore</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="sports-card">
+                        <div class="sports-icon">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        <h3>EXPEDITION</h3>
+                        <p>Built for extreme adventures and exploration</p>
+                        <ul class="sports-features">
+                            <li><i class="fas fa-check"></i> Altimeter & Barometer</li>
+                            <li><i class="fas fa-check"></i> Compass</li>
+                            <li><i class="fas fa-check"></i> Shock Resistance</li>
+                        </ul>
+                        <div class="sports-price">Starting at Rs 85,000</div>
+                        <a href="#" class="btn-collection">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SPORTS COLLECTION END -->
+
+    <!-- SMART COLLECTION START -->
+    <section class="smart-collection">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>SMART <span class="gold-text">COLLECTION</span></h2>
+                <p>Where technology meets luxury</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="smart-card">
+                        <img src="images/limited 2.jpg" alt="Apple Watch" class="smart-img">
+                        <h3>Apple Watch Ultra</h3>
+                        <div class="smart-specs">
+                            <span class="spec-badge">GPS + Cellular</span>
+                            <span class="spec-badge">49mm</span>
+                            <span class="spec-badge">Titanium</span>
+                        </div>
+                        <p class="smart-price">Rs 3,00,000</p>
+                        <a href="#" class="btn-collection">View Details</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="smart-card">
+                        <img src="images/viral.jpg" alt="Samsung Watch" class="smart-img">
+                        <h3>Samsung Galaxy Watch</h3>
+                        <div class="smart-specs">
+                            <span class="spec-badge">Bluetooth</span>
+                            <span class="spec-badge">44mm</span>
+                            <span class="spec-badge">Stainless</span>
+                        </div>
+                        <p class="smart-price">Rs 70,000</p>
+                        <a href="#" class="btn-collection">View Details</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="smart-card">
+                        <img src="https://images.pexels.com/photos/2783873/pexels-photo-2783873.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Garmin" class="smart-img">
+                        <h3>Garmin Fenix 7</h3>
+                        <div class="smart-specs">
+                            <span class="spec-badge">GPS</span>
+                            <span class="spec-badge">47mm</span>
+                            <span class="spec-badge">Sapphire</span>
+                        </div>
+                        <p class="smart-price">Rs 1,10,000</p>
+                        <a href="#" class="btn-collection">View Details</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="smart-card">
+                        <img src="images/luxury 4.jpg" alt="Fossil" class="smart-img">
+                        <h3>Fossil Gen 6</h3>
+                        <div class="smart-specs">
+                            <span class="spec-badge">Wear OS</span>
+                            <span class="spec-badge">44mm</span>
+                            <span class="spec-badge">Stainless</span>
+                        </div>
+                        <p class="smart-price">Rs 29,999</p>
+                        <a href="#" class="btn-collection">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SMART COLLECTION END -->
+
+    <!-- LIMITED EDITION START -->
+    <section class="limited-edition" id="limited">
+        <div class="container">
+            <div class="limited-card" data-aos="flip-up">
+                <div class="limited-number">Limited Edition • Only 50 Pieces</div>
+                <h2>ANNIVERSARY <span class="gold-text">GOLD</span></h2>
+                <div class="price">Rs 45,00,000</div>
+                <p>Celebrating 30 years of excellence with our most exquisite timepiece. 24K gold, baguette diamonds, and a bespoke Swiss movement.</p>
+                
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+
+                <button class="btn-limited" onclick="showToast('Limited Edition reservation opened!')">Reserve Yours Now</button>
+            </div>
+        </div>
+    </section>
+    <!-- LIMITED EDITION END -->
+
+    <!-- COLLECTION SWIPER START -->
+    <section class="collection-swiper">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>BESTSELLING <span class="gold-text">MODELS</span></h2>
+                <p>Most loved timepieces by our collectors</p>
+            </div>
+
+            <div class="swiper mySwiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="images/laurenz-heymann-al6s6JpnZis-unsplash.jpg" alt="Watch 1">
+                        <div class="slide-info">
+                            <h4>Rolex Submariner</h4>
+                            <p>Rs 25,00,000</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/gilles-de-muynck-gJ9b48mc5qs-unsplash.jpg" alt="Watch 2">
+                        <div class="slide-info">
+                            <h4>Omega Seamaster</h4>
+                            <p>Rs 9,99,999</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Watch 3">
+                        <div class="slide-info">
+                            <h4>Apple Watch Ultra</h4>
+                            <p>Rs 3,00,000</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://images.pexels.com/photos/267394/pexels-photo-267394.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Watch 4">
+                        <div class="slide-info">
+                            <h4>Samsung Watch</h4>
+                            <p>Rs 70,000</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://images.pexels.com/photos/2783873/pexels-photo-2783873.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Watch 5">
+                        <div class="slide-info">
+                            <h4>Garmin Fenix 7</h4>
+                            <p>Rs 1,10,000</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Watch 6">
+                        <div class="slide-info">
+                            <h4>Fossil Gen 6</h4>
+                            <p>Rs 29,999</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+        </div>
+    </section>
+    <!-- COLLECTION SWIPER END -->
+
+    <!-- COLLECTION GRID START -->
+    <section class="collection-grid-section" id="gallery">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>COLLECTION <span class="gold-text">GALLERY</span></h2>
+                <p>A visual journey through our finest creations</p>
+            </div>
+
+            <div class="grid-filters" data-aos="fade-up">
+                <button class="grid-filter-btn active" data-grid="all">All</button>
+                <button class="grid-filter-btn" data-grid="gold">Gold</button>
+                <button class="grid-filter-btn" data-grid="steel">Steel</button>
+                <button class="grid-filter-btn" data-grid="leather">Leather</button>
+                <button class="grid-filter-btn" data-grid="diamond">Diamond</button>
+            </div>
+
+            <div class="collection-grid" id="collectionGrid">
+                <div class="grid-item" data-category="gold">
+                    <img src="images/luxury 2.jpg" alt="Gold Watch">
+                    <div class="grid-overlay">
+                        <h3>Royal Gold</h3>
+                        <p>24K Gold Collection</p>
+                    </div>
+                </div>
+
+                <div class="grid-item" data-category="steel">
+                    <img src="images/luxury 4.jpg" alt="Steel Watch">
+                    <div class="grid-overlay">
+                        <h3>Stainless Steel</h3>
+                        <p>Classic Collection</p>
+                    </div>
+                </div>
+
+                <div class="grid-item" data-category="leather">
+                    <img src="https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Leather Watch">
+                    <div class="grid-overlay">
+                        <h3>Leather Strap</h3>
+                        <p>Heritage Collection</p>
+                    </div>
+                </div>
+
+                <div class="grid-item large" data-category="diamond">
+                    <img src="images/suhas-hanjar-U06G0MYB1UM-unsplash.jpg" alt="Diamond Watch">
+                    <div class="grid-overlay">
+                        <h3>Diamond Set</h3>
+                        <p>Haute Joaillerie</p>
+                    </div>
+                </div>
+
+                <div class="grid-item" data-category="gold">
+                    <img src="https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gold Smart">
+                    <div class="grid-overlay">
+                        <h3>Gold Edition</h3>
+                        <p>Smart Collection</p>
+                    </div>
+                </div>
+
+                <div class="grid-item" data-category="steel">
+                    <img src="https://images.pexels.com/photos/267394/pexels-photo-267394.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Steel Sport">
+                    <div class="grid-overlay">
+                        <h3>Sports Steel</h3>
+                        <p>Chronograph</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- COLLECTION GRID END -->
+
+    <!-- NEWSLETTER SECTION START -->
+    <section class="newsletter-section">
+        <div class="container">
+            <h2 data-aos="fade-up">Subscribe to Our Newsletter</h2>
+            <p data-aos="fade-up" data-aos-delay="100">Get exclusive access to new collections and private sales</p>
+            <form class="newsletter-form" id="newsletterForm" data-aos="fade-up" data-aos-delay="200">
+                <input type="email" placeholder="Enter your email address" required id="newsletterEmail">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+    <!-- NEWSLETTER SECTION END -->
+
+    <!-- FOOTER START -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>AURA WATCHES</h3>
+                        <p>Crafting precision timepieces since 1990. Swiss made luxury watches for the discerning collector.</p>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                            <a href="http://x.com/"><i class="fab fa-twitter"></i></a>
+                            <a href=" https://instagram.com/"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="product.html">Products</a></li>
+                            <li><a href="features.html">Features</a></li>
+                            <li><a href="collection.html">collection</a></li>
+                            <li><a href="contact.html">contant</a></li>
+                            <li><a href="store.html">Store Locator</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Contact Info</h3>
+                        <div class="footer-contact">
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, NY 10001</p>
+                            <p><i class="fas fa-phone"></i> +1 (800) 123-4567</p>
+                            <p><i class="fas fa-envelope"></i> collections@aurawatches.com</p>
+                            <p><i class="fas fa-clock"></i> Mon-Sat: 9AM - 8PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 AURA WATCHES. All Rights Reserved. | Luxury Collections</p>
+            </div>
+        </div>
+    </footer>
+    <!-- FOOTER END -->
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        $(document).ready(function() {
+            
+            // ===== INITIALIZE AOS =====
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100
+            });
+
+            // ===== INITIALIZE SWIPER =====
+            new Swiper(".mySwiper", {
+                slidesPerView: 1,
+                spaceBetween: 30,
+                loop: true,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                    },
+                    768: {
+                        slidesPerView: 3,
+                    },
+                    1024: {
+                        slidesPerView: 4,
+                    },
+                },
+            });
+
+            // ===== NAVBAR SCROLL EFFECT =====
+            $(window).scroll(function() {
+                if ($(this).scrollTop() > 50) {
+                    $('#navbar').addClass('scrolled');
+                    $('#backToTop').addClass('show');
+                } else {
+                    $('#navbar').removeClass('scrolled');
+                    $('#backToTop').removeClass('show');
+                }
+            });
+
+            // ===== BACK TO TOP =====
+            $('#backToTop').click(function() {
+                $('html, body').animate({scrollTop: 0}, 500);
+            });
+
+            // ===== SMOOTH SCROLL =====
+            $('a[href*="#"]').not('[href="#"]').click(function(event) {
+                if (location.pathname.replace(/^\//, '') === this.pathname.replace(/^\//, '') && location.hostname === this.hostname) {
+                    var target = $(this.hash);
+                    target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
+                    if (target.length) {
+                        event.preventDefault();
+                        $('html, body').animate({
+                            scrollTop: target.offset().top - 80
+                        }, 1000);
+                    }
+                }
+            });
+
+            // ===== TAB FILTER =====
+            $('.tab-btn').click(function() {
+                $('.tab-btn').removeClass('active');
+                $(this).addClass('active');
+                
+                const tab = $(this).data('tab');
+                
+                if (tab === 'all') {
+                    $('.showcase-item').show();
+                } else {
+                    $('.showcase-item').hide();
+                    $(`.showcase-item[data-category="${tab}"]`).show();
+                }
+                
+                showToast(`Showing ${tab} collection`);
+            });
+
+            // ===== GRID FILTER =====
+            $('.grid-filter-btn').click(function() {
+                $('.grid-filter-btn').removeClass('active');
+                $(this).addClass('active');
+                
+                const filter = $(this).data('grid');
+                
+                if (filter === 'all') {
+                    $('.grid-item').show();
+                } else {
+                    $('.grid-item').hide();
+                    $(`.grid-item[data-category="${filter}"]`).show();
+                }
+            });
+
+            // ===== COUNTDOWN TIMER =====
+            function updateCountdown() {
+                const eventDate = new Date('December 31, 2026 23:59:59').getTime();
+                const now = new Date().getTime();
+                const distance = eventDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                $('#days').text(days.toString().padStart(2, '0'));
+                $('#hours').text(hours.toString().padStart(2, '0'));
+                $('#minutes').text(minutes.toString().padStart(2, '0'));
+                $('#seconds').text(seconds.toString().padStart(2, '0'));
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // ===== NEWSLETTER FORM =====
+            $('#newsletterForm').submit(function(e) {
+                e.preventDefault();
+                const email = $('#newsletterEmail').val();
+                
+                if (email && isValidEmail(email)) {
+                    showToast('Thank you for subscribing to our collections!');
+                    this.reset();
+                } else {
+                    alert('Please enter a valid email address');
+                }
+            });
+
+            // ===== EMAIL VALIDATION =====
+            function isValidEmail(email) {
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return regex.test(email);
+            }
+
+            // ===== SHOW TOAST =====
+            window.showToast = function(message) {
+                $('#toastMessage').text(message);
+                $('#toastNotification').addClass('show');
+                
+                setTimeout(function() {
+                    $('#toastNotification').removeClass('show');
+                }, 3000);
+            };
+
+            // ===== CART COUNT =====
+            let cartCount = 0;
+            $('#cartIcon').click(function(e) {
+                e.preventDefault();
+                cartCount++;
+                $('#cartCount').text(cartCount);
+                showToast('Item added to cart');
+            });
+
+            // ===== WISHLIST =====
+            $('#wishlistIcon').click(function(e) {
+                e.preventDefault();
+                showToast('Added to wishlist');
+            });
+
+            // ===== SEARCH =====
+            $('#searchToggle').click(function(e) {
+                e.preventDefault();
+                showToast('Search collections');
+            });
+
+            // ===== USER =====
+            $('#userIcon').click(function(e) {
+                e.preventDefault();
+                showToast('Account features');
+            });
+
+            // ===== COLLECTION CARDS CLICK =====
+            $('.collection-card').click(function() {
+                const collection = $(this).find('h3').text();
+                showToast(`Exploring ${collection}`);
+            });
+
+            // ===== SHOWCASE ITEMS CLICK =====
+            $('.showcase-item').click(function() {
+                const watch = $(this).find('h4').text();
+                showToast(`Viewing ${watch}`);
+            });
+
+            // ===== ACTIVE NAV LINK =====
+            $(window).scroll(function() {
+                const scrollDistance = $(window).scrollTop();
+                
+                $('section').each(function(i) {
+                    if ($(this).position().top <= scrollDistance + 100) {
+                        $('.navbar-nav a.active').removeClass('active');
+                        $('.navbar-nav a').eq(i).addClass('active');
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>

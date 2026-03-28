@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA WATCHES - Store Locator | Find Boutiques Near You</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Popper.js for Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Leaflet JS for Maps -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --light-gold: #F0E68C;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --light-gray: #2a2a2a;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+            --gradient-gold: linear-gradient(135deg, var(--gold), var(--dark-gold));
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-gold);
+        }
+
+        /* ===== HEADER/NAVBAR ===== */
+        .navbar {
+            background: rgba(10, 10, 10, 0.95) !important;
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 9999;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(0, 0, 0, 0.98) !important;
+            box-shadow: 0 5px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--black);
+            animation: rotateLogo 8s linear infinite;
+        }
+
+        @keyframes rotateLogo {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .brand-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), var(--white));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text span {
+            color: var(--gold);
+            -webkit-text-fill-color: var(--gold);
+        }
+
+        /* Navbar Links */
+        .navbar-nav .nav-item {
+            margin: 0 10px;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 0 !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--gold) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Navbar Icons */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons a {
+            color: var(--white);
+            font-size: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-icons a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #dc3545;
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Mobile Menu Button */
+        .navbar-toggler {
+            border: 2px solid var(--gold) !important;
+            padding: 8px 12px !important;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(212, 175, 55, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .store-header {
+            height: 50vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.pexels.com/photos/6266102/pexels-photo-6266102.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 76px;
+            position: relative;
+        }
+
+        .store-header-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .store-header-subtitle {
+            color: var(--gold);
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s;
+        }
+
+        .store-header h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s 0.3s both;
+        }
+
+        .store-header .gold-text {
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .store-header p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ddd;
+            animation: fadeInUp 1s 0.6s both;
+        }
+
+        .breadcrumb {
+            justify-content: center;
+            margin-top: 20px;
+            animation: fadeInUp 1s 0.9s both;
+        }
+
+        .breadcrumb-item {
+            color: #aaa;
+        }
+
+        .breadcrumb-item a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--white);
+        }
+
+        .breadcrumb-item + .breadcrumb-item::before {
+            color: var(--gold);
+        }
+
+        /* ===== STORE SEARCH SECTION ===== */
+        .store-search-section {
+            padding: 50px 0;
+            background: var(--dark-gray);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            background: var(--black);
+            padding: 10px;
+            border-radius: 60px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .search-box:hover,
+        .search-box:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 15px 25px;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .search-input::placeholder {
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .search-input:focus {
+            outline: none;
+        }
+
+        .search-btn {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .search-btn:hover {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 13px 38px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* ===== MAP SECTION ===== */
+        .map-section {
+            padding: 50px 0 0;
+            background: var(--black);
+        }
+
+        .map-container {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        #storeMap {
+            height: 100%;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--dark-gray);
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 2px solid var(--gold);
+            z-index: 2;
+            backdrop-filter: blur(10px);
+        }
+
+        .map-overlay p {
+            margin: 0;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .map-overlay i {
+            margin-right: 10px;
+        }
+
+        /* Custom Leaflet Styles */
+        .leaflet-popup-content-wrapper {
+            background: var(--dark-gray);
+            color: var(--white);
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+        }
+
+        .leaflet-popup-tip {
+            background: var(--dark-gray);
+            border-top: 2px solid var(--gold);
+            border-left: 2px solid var(--gold);
+        }
+
+        .leaflet-popup-content {
+            font-family: 'Montserrat', sans-serif;
+            margin: 15px;
+        }
+
+        .popup-title {
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .popup-address {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .popup-hours {
+            color: #ddd;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            padding-top: 8px;
+        }
+
+        /* ===== STORE LISTINGS ===== */
+        .store-listings {
+            padding: 80px 0;
+            background: var(--black);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .section-title p {
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        .store-card {
+            background: var(--dark-gray);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .store-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .store-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 0;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            transition: height 0.3s ease;
+        }
+
+        .store-card:hover::before {
+            height: 5px;
+        }
+
+        .store-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .store-badge.flagship {
+            background: linear-gradient(135deg, var(--gold), #FFD700);
+        }
+
+        .store-badge.boutique {
+            background: linear-gradient(135deg, #C0C0C0, #A9A9A9);
+        }
+
+        .store-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .store-card:hover .store-icon {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .store-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .store-city {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .store-details {
+            margin-bottom: 20px;
+        }
+
+        .store-detail {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            color: #aaa;
+        }
+
+        .store-detail i {
+            color: var(--gold);
+            width: 20px;
+            margin-top: 3px;
+        }
+
+        .store-detail span {
+            flex: 1;
+        }
+
+        .store-hours {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .store-hours p {
+            margin: 0;
+            color: #ddd;
+        }
+
+        .store-hours i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        .store-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .store-btn {
+            flex: 1;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 10px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .store-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .store-btn.directions {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .store-btn.directions:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* ===== FLAGSHIP STORE ===== */
+        .flagship-store {
+            padding: 80px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)),
+                        url('https://images.pexels.com/photos/6266102/pexels-photo-6266102.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .flagship-card {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            border: 2px solid var(--gold);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .flagship-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .flagship-card h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .flagship-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .flagship-feature {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .flagship-feature i {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        .flagship-feature h4 {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .flagship-feature p {
+            color: #aaa;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* ===== STORE SERVICES ===== */
+        .store-services {
+            padding: 80px 0;
+            background: var(--dark-gray);
+        }
+
+        .service-card {
+            background: var(--black);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #aaa;
+        }
+
+        /* ===== STORE GALLERY ===== */
+        .store-gallery {
+            padding: 80px 0;
+            background: var(--black);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--gold);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay p {
+            color: var(--gold);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* ===== APPOINTMENT SECTION ===== */
+        .appointment-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            text-align: center;
+        }
+
+        .appointment-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .appointment-content h2 {
+            font-size: 3rem;
+            color: var(--black);
+            margin-bottom: 20px;
+        }
+
+        .appointment-content p {
+            font-size: 1.2rem;
+            color: var(--black);
+            margin-bottom: 30px;
+        }
+
+        .appointment-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .appointment-btn {
+            padding: 15px 40px;
+            background: var(--black);
+            color: var(--gold);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1.1rem;
+        }
+
+        .appointment-btn:hover {
+            background: transparent;
+            color: var(--black);
+            border: 2px solid var(--black);
+            transform: translateY(-3px);
+        }
+
+        .appointment-btn.outline {
+            background: transparent;
+            border: 2px solid var(--black);
+            color: var(--black);
+        }
+
+        .appointment-btn.outline:hover {
+            background: var(--black);
+            color: var(--gold);
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter-section {
+            padding: 60px 0;
+            background: var(--black);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .newsletter-section h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .newsletter-section p {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            background: var(--dark-gray);
+            color: var(--white);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .newsletter-form button {
+            padding: 15px 30px;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--black);
+            padding: 60px 0 20px;
+        }
+
+        .footer-widget {
+            margin-bottom: 40px;
+        }
+
+        .footer-widget h3 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            color: #aaa;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact i {
+            color: var(--gold);
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: #aaa;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast-notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            transform: translateX(400px);
+            transition: all 0.5s ease;
+            z-index: 9999;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+
+        /* ===== LOADING SPINNER ===== */
+        .loading-spinner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+        }
+
+        .loading-spinner.show {
+            display: flex;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(212, 175, 55, 0.2);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: var(--black);
+                padding: 20px;
+                border-radius: 10px;
+                margin-top: 15px;
+                border: 1px solid rgba(212, 175, 55, 0.2);
+            }
+
+            .navbar-nav .nav-item {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .nav-icons {
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            .store-header h1 {
+                font-size: 3.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .store-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .store-header p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+                border-radius: 30px;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .flagship-card {
+                padding: 30px;
+            }
+
+            .flagship-card h2 {
+                font-size: 2rem;
+            }
+
+            .flagship-features {
+                flex-direction: column;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+
+            .appointment-buttons {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .store-header h1 {
+                font-size: 2rem;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+
+            .map-overlay {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADING SPINNER -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-notification" id="toastNotification">
+        <i class="fas fa-check-circle me-2"></i>
+        <span id="toastMessage">Welcome to Collections!</span>
+    </div>
+
+ <!-- NAVBAR START -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="logo-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <span class="brand-text">AURA<span>WATCHES</span></span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="product.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="features.html">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="collection.html">collection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="store.html">Stores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <div class="nav-icons">
+                   
+                    <a href="#" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                   
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- NAVBAR END -->
+
+    <!-- STORE HEADER START -->
+    <section class="store-header" id="home">
+        <div class="store-header-content">
+            <div class="store-header-subtitle">FIND YOUR NEAREST</div>
+            <h1>BOUTIQUE <span class="gold-text">LOCATIONS</span></h1>
+            <p>Visit our exclusive stores worldwide for a personalized luxury experience</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Store Locator</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+    <!-- STORE HEADER END -->
+
+    <!-- STORE SEARCH START -->
+    <section class="store-search-section">
+        <div class="container">
+            <div class="search-container" data-aos="fade-up">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Enter city, country, or zip code..." id="searchInput">
+                    <button class="search-btn" id="searchBtn"><i class="fas fa-search me-2"></i>Find Stores</button>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Stores</button>
+                    <button class="filter-btn" data-filter="flagship">Flagship</button>
+                    <button class="filter-btn" data-filter="boutique">Boutiques</button>
+                    <button class="filter-btn" data-filter="service">Service Centers</button>
+                    <button class="filter-btn" data-filter="nearby">Near Me</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- STORE SEARCH END -->
+
+    <!-- MAP SECTION START -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-container" data-aos="fade-up">
+                <div id="storeMap"></div>
+                <div class="map-overlay">
+                    <p><i class="fas fa-store-alt"></i> 15 Stores Worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- MAP SECTION END -->
+
+    <!-- STORE LISTINGS START -->
+    <section class="store-listings" id="stores">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>OUR <span class="gold-text">BOUTIQUES</span></h2>
+                <p>Experience luxury at our exclusive locations</p>
+            </div>
+
+            <div class="row g-4" id="storesGrid">
+                <!-- New York - Flagship -->
+                <div class="col-lg-4 col-md-6 store-item" data-category="flagship" data-city="new-york" data-country="usa">
+                    <div class="store-card" data-aos="flip-left" data-aos-delay="100">
+                        <span class="store-badge flagship">FLAGSHIP</span>
+                        <div class="store-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>AURA Fifth Avenue</h3>
+                        <span class="store-city">New York, USA</span>
+                        
+                        <div class="store-details">
+                            <div class="store-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>725 5th Avenue, New York, NY 10022</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>+1 (212) 555-0123</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span>nyc@aurawatches.com</span>
+                            </div>
+                        </div>
+
+                        <div class="store-hours">
+                            <p><i class="far fa-clock"></i> Mon-Sat: 10AM - 8PM | Sun: 12PM - 6PM</p>
+                        </div>
+
+                        <div class="store-actions">
+                            <a href="#" class="store-btn directions" onclick="getDirections(40.7580, -73.9855, 'AURA Fifth Avenue')">
+                                <i class="fas fa-directions me-2"></i>Directions
+                            </a>
+                            <a href="#" class="store-btn" onclick="viewStoreDetails('new-york')">
+                                <i class="fas fa-info-circle me-2"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- London - Flagship -->
+                <div class="col-lg-4 col-md-6 store-item" data-category="flagship" data-city="london" data-country="uk">
+                    <div class="store-card" data-aos="flip-left" data-aos-delay="200">
+                        <span class="store-badge flagship">FLAGSHIP</span>
+                        <div class="store-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>AURA Bond Street</h3>
+                        <span class="store-city">London, UK</span>
+                        
+                        <div class="store-details">
+                            <div class="store-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>96 Regent Street, London, W1B 5AE</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>+44 20 7946 0123</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span>london@aurawatches.com</span>
+                            </div>
+                        </div>
+
+                        <div class="store-hours">
+                            <p><i class="far fa-clock"></i> Mon-Sat: 10AM - 7PM | Sun: 11AM - 5PM</p>
+                        </div>
+
+                        <div class="store-actions">
+                            <a href="#" class="store-btn directions" onclick="getDirections(51.5095, -0.1395, 'AURA Bond Street')">
+                                <i class="fas fa-directions me-2"></i>Directions
+                            </a>
+                            <a href="#" class="store-btn" onclick="viewStoreDetails('london')">
+                                <i class="fas fa-info-circle me-2"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dubai - Flagship -->
+                <div class="col-lg-4 col-md-6 store-item" data-category="flagship" data-city="dubai" data-country="uae">
+                    <div class="store-card" data-aos="flip-left" data-aos-delay="300">
+                        <span class="store-badge flagship">FLAGSHIP</span>
+                        <div class="store-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>AURA Dubai Mall</h3>
+                        <span class="store-city">Dubai, UAE</span>
+                        
+                        <div class="store-details">
+                            <div class="store-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>The Dubai Mall, Financial Center Rd, Dubai</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>+971 4 123 4567</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span>dubai@aurawatches.com</span>
+                            </div>
+                        </div>
+
+                        <div class="store-hours">
+                            <p><i class="far fa-clock"></i> Daily: 10AM - 12AM</p>
+                        </div>
+
+                        <div class="store-actions">
+                            <a href="#" class="store-btn directions" onclick="getDirections(25.1972, 55.2794, 'AURA Dubai Mall')">
+                                <i class="fas fa-directions me-2"></i>Directions
+                            </a>
+                            <a href="#" class="store-btn" onclick="viewStoreDetails('dubai')">
+                                <i class="fas fa-info-circle me-2"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paris - Boutique -->
+                <div class="col-lg-4 col-md-6 store-item" data-category="boutique" data-city="paris" data-country="france">
+                    <div class="store-card" data-aos="flip-left" data-aos-delay="100">
+                        <span class="store-badge boutique">BOUTIQUE</span>
+                        <div class="store-icon">
+                            <i class="fas fa-store-alt"></i>
+                        </div>
+                        <h3>AURA Champs-Élysées</h3>
+                        <span class="store-city">Paris, France</span>
+                        
+                        <div class="store-details">
+                            <div class="store-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>62 Avenue des Champs-Élysées, 75008 Paris</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>+33 1 42 68 12 34</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span>paris@aurawatches.com</span>
+                            </div>
+                        </div>
+
+                        <div class="store-hours">
+                            <p><i class="far fa-clock"></i> Mon-Sat: 10:30AM - 7:30PM | Sun: Closed</p>
+                        </div>
+
+                        <div class="store-actions">
+                            <a href="#" class="store-btn directions" onclick="getDirections(48.8698, 2.3079, 'AURA Champs-Élysées')">
+                                <i class="fas fa-directions me-2"></i>Directions
+                            </a>
+                            <a href="#" class="store-btn" onclick="viewStoreDetails('paris')">
+                                <i class="fas fa-info-circle me-2"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tokyo - Boutique -->
+                <div class="col-lg-4 col-md-6 store-item" data-category="boutique" data-city="tokyo" data-country="japan">
+                    <div class="store-card" data-aos="flip-left" data-aos-delay="200">
+                        <span class="store-badge boutique">BOUTIQUE</span>
+                        <div class="store-icon">
+                            <i class="fas fa-store-alt"></i>
+                        </div>
+                        <h3>AURA Ginza</h3>
+                        <span class="store-city">Tokyo, Japan</span>
+                        
+                        <div class="store-details">
+                            <div class="store-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>5-3-1 Ginza, Chuo-ku, Tokyo 104-0061</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>+81 3-1234-5678</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span>tokyo@aurawatches.com</span>
+                            </div>
+                        </div>
+
+                        <div class="store-hours">
+                            <p><i class="far fa-clock"></i> Daily: 11AM - 8PM</p>
+                        </div>
+
+                        <div class="store-actions">
+                            <a href="#" class="store-btn directions" onclick="getDirections(35.6729, 139.7631, 'AURA Ginza')">
+                                <i class="fas fa-directions me-2"></i>Directions
+                            </a>
+                            <a href="#" class="store-btn" onclick="viewStoreDetails('tokyo')">
+                                <i class="fas fa-info-circle me-2"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Singapore - Boutique -->
+                <div class="col-lg-4 col-md-6 store-item" data-category="boutique" data-city="singapore" data-country="singapore">
+                    <div class="store-card" data-aos="flip-left" data-aos-delay="300">
+                        <span class="store-badge boutique">BOUTIQUE</span>
+                        <div class="store-icon">
+                            <i class="fas fa-store-alt"></i>
+                        </div>
+                        <h3>AURA Marina Bay</h3>
+                        <span class="store-city">Singapore</span>
+                        
+                        <div class="store-details">
+                            <div class="store-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>2 Bayfront Avenue, #01-15, Singapore 018972</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>+65 6789 0123</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span>singapore@aurawatches.com</span>
+                            </div>
+                        </div>
+
+                        <div class="store-hours">
+                            <p><i class="far fa-clock"></i> Daily: 10:30AM - 9:30PM</p>
+                        </div>
+
+                        <div class="store-actions">
+                            <a href="#" class="store-btn directions" onclick="getDirections(1.2838, 103.8579, 'AURA Marina Bay')">
+                                <i class="fas fa-directions me-2"></i>Directions
+                            </a>
+                            <a href="#" class="store-btn" onclick="viewStoreDetails('singapore')">
+                                <i class="fas fa-info-circle me-2"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zurich - Service Center -->
+                <div class="col-lg-4 col-md-6 store-item" data-category="service" data-city="zurich" data-country="switzerland">
+                    <div class="store-card" data-aos="flip-left" data-aos-delay="100">
+                        <span class="store-badge" style="background: #17a2b8;">SERVICE</span>
+                        <div class="store-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>AURA Service Center</h3>
+                        <span class="store-city">Zurich, Switzerland</span>
+                        
+                        <div class="store-details">
+                            <div class="store-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Bahnhofstrasse 45, 8001 Zurich</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>+41 44 123 45 67</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span>service@aurawatches.ch</span>
+                            </div>
+                        </div>
+
+                        <div class="store-hours">
+                            <p><i class="far fa-clock"></i> Mon-Fri: 9AM - 6PM | Sat: 10AM - 2PM</p>
+                        </div>
+
+                        <div class="store-actions">
+                            <a href="#" class="store-btn directions" onclick="getDirections(47.3744, 8.5415, 'AURA Service Center')">
+                                <i class="fas fa-directions me-2"></i>Directions
+                            </a>
+                            <a href="#" class="store-btn" onclick="viewStoreDetails('zurich')">
+                                <i class="fas fa-info-circle me-2"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hong Kong - Boutique -->
+                <div class="col-lg-4 col-md-6 store-item" data-category="boutique" data-city="hongkong" data-country="china">
+                    <div class="store-card" data-aos="flip-left" data-aos-delay="200">
+                        <span class="store-badge boutique">BOUTIQUE</span>
+                        <div class="store-icon">
+                            <i class="fas fa-store-alt"></i>
+                        </div>
+                        <h3>AURA Tsim Sha Tsui</h3>
+                        <span class="store-city">Hong Kong</span>
+                        
+                        <div class="store-details">
+                            <div class="store-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Shop 101, Canton Road, Tsim Sha Tsui, Kowloon</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>+852 2345 6789</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span>hongkong@aurawatches.com</span>
+                            </div>
+                        </div>
+
+                        <div class="store-hours">
+                            <p><i class="far fa-clock"></i> Daily: 10:30AM - 9PM</p>
+                        </div>
+
+                        <div class="store-actions">
+                            <a href="#" class="store-btn directions" onclick="getDirections(22.2984, 114.1722, 'AURA Tsim Sha Tsui')">
+                                <i class="fas fa-directions me-2"></i>Directions
+                            </a>
+                            <a href="#" class="store-btn" onclick="viewStoreDetails('hongkong')">
+                                <i class="fas fa-info-circle me-2"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milan - Boutique -->
+                <div class="col-lg-4 col-md-6 store-item" data-category="boutique" data-city="milan" data-country="italy">
+                    <div class="store-card" data-aos="flip-left" data-aos-delay="300">
+                        <span class="store-badge boutique">BOUTIQUE</span>
+                        <div class="store-icon">
+                            <i class="fas fa-store-alt"></i>
+                        </div>
+                        <h3>AURA Via Montenapoleone</h3>
+                        <span class="store-city">Milan, Italy</span>
+                        
+                        <div class="store-details">
+                            <div class="store-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Via Montenapoleone, 12, 20121 Milano</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>+39 02 1234 5678</span>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span>milan@aurawatches.com</span>
+                            </div>
+                        </div>
+
+                        <div class="store-hours">
+                            <p><i class="far fa-clock"></i> Mon-Sat: 10AM - 7:30PM | Sun: Closed</p>
+                        </div>
+
+                        <div class="store-actions">
+                            <a href="#" class="store-btn directions" onclick="getDirections(45.4673, 9.1915, 'AURA Via Montenapoleone')">
+                                <i class="fas fa-directions me-2"></i>Directions
+                            </a>
+                            <a href="#" class="store-btn" onclick="viewStoreDetails('milan')">
+                                <i class="fas fa-info-circle me-2"></i>Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- STORE LISTINGS END -->
+
+    <!-- FLAGSHIP STORE START -->
+    <section class="flagship-store">
+        <div class="container">
+            <div class="flagship-card" data-aos="zoom-in">
+                <div class="flagship-badge">WORLD FLAGSHIP</div>
+                <h2>AURA <span class="gold-text">PENTHOUSE</span></h2>
+                <p>Experience the ultimate luxury at our flagship penthouse store in New York, featuring exclusive collections, private viewing rooms, and a champagne bar.</p>
+                
+                <div class="flagship-features">
+                    <div class="flagship-feature">
+                        <i class="fas fa-champagne-glasses"></i>
+                        <div>
+                            <h4>Champagne Bar</h4>
+                            <p>Complimentary for VIPs</p>
+                        </div>
+                    </div>
+                    <div class="flagship-feature">
+                        <i class="fas fa-crown"></i>
+                        <div>
+                            <h4>Private Viewing</h4>
+                            <p>By appointment only</p>
+                        </div>
+                    </div>
+                    <div class="flagship-feature">
+                        <i class="fas fa-gem"></i>
+                        <div>
+                            <h4>Exclusive Collections</h4>
+                            <p>Limited editions only here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" class="appointment-btn" style="display: inline-block; margin-top: 20px;" onclick="showToast('Book your VIP experience')">
+                    <i class="fas fa-calendar-check me-2"></i>Book Private Appointment
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- FLAGSHIP STORE END -->
+
+    <!-- STORE SERVICES START -->
+    <section class="store-services">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>STORE <span class="gold-text">SERVICES</span></h2>
+                <p>Everything we offer at our boutiques</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Watch Adjustments</h3>
+                        <p>Free bracelet sizing and strap adjustments</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Maintenance</h3>
+                        <p>Cleaning, oiling, and calibration services</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Personal Shopping</h3>
+                        <p>One-on-one consultation with experts</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3>Gift Wrapping</h3>
+                        <p>Luxury gift packaging with messages</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- STORE SERVICES END -->
+
+    <!-- STORE GALLERY START -->
+    <section class="store-gallery">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>STORE <span class="gold-text">GALLERY</span></h2>
+                <p>A glimpse into our luxury boutiques</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.pexels.com/photos/6266102/pexels-photo-6266102.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Store Interior">
+                    <div class="gallery-overlay">
+                        <p>Fifth Avenue Flagship</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.pexels.com/photos/691046/pexels-photo-691046.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Watch Display">
+                    <div class="gallery-overlay">
+                        <p>Luxury Showcase</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.pexels.com/photos/277390/pexels-photo-277390.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Private Room">
+                    <div class="gallery-overlay">
+                        <p>Private Viewing Room</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://images.pexels.com/photos/6266102/pexels-photo-6266102.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Store Front">
+                    <div class="gallery-overlay">
+                        <p>Bond Street Boutique</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- STORE GALLERY END -->
+
+    <!-- APPOINTMENT SECTION START -->
+    <section class="appointment-section">
+        <div class="container">
+            <div class="appointment-content" data-aos="fade-up">
+                <h2>BOOK A PRIVATE APPOINTMENT</h2>
+                <p>Experience our collections in an intimate setting with a personal watch specialist</p>
+                <div class="appointment-buttons">
+                    <a href="#" class="appointment-btn" onclick="showToast('Appointment booking opened')">
+                        <i class="fas fa-calendar-check me-2"></i>Schedule Now
+                    </a>
+                    <a href="#" class="appointment-btn outline" onclick="showToast('Calling for assistance')">
+                        <i class="fas fa-phone-alt me-2"></i>Call Concierge
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- APPOINTMENT SECTION END -->
+
+    <!-- NEWSLETTER SECTION START -->
+    <section class="newsletter-section">
+        <div class="container">
+            <h2 data-aos="fade-up">STORE UPDATES & EVENTS</h2>
+            <p data-aos="fade-up" data-aos-delay="100">Be the first to know about new store openings and exclusive events</p>
+            <form class="newsletter-form" id="newsletterForm" data-aos="fade-up" data-aos-delay="200">
+                <input type="email" placeholder="Enter your email address" required id="newsletterEmail">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+    <!-- NEWSLETTER SECTION END -->
+
+    <!-- FOOTER START -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>AURA WATCHES</h3>
+                        <p>Luxury timepieces since 1990. Visit our boutiques worldwide for a personalized experience.</p>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                            <a href="http://x.com/"><i class="fab fa-twitter"></i></a>
+                            <a href=" https://instagram.com/"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Quik link</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="product.html">Products</a></li>
+                            <li><a href="features.html">Features</a></li>
+                            <li><a href="collection.html">collection</a></li>
+                            <li><a href="contact.html">contant</a></li>
+                            <li><a href="store.html">Store Locator</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Store Locator</h3>
+                        <ul class="footer-links">
+                            <li><a href="#" onclick="filterStores('new-york')">New York</a></li>
+                            <li><a href="#" onclick="filterStores('london')">London</a></li>
+                            <li><a href="#" onclick="filterStores('dubai')">Dubai</a></li>
+                            <li><a href="#" onclick="filterStores('paris')">Paris</a></li>
+                            <li><a href="#" onclick="filterStores('tokyo')">Tokyo</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+              
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Contact</h3>
+                        <div class="footer-contact">
+                            <p><i class="fas fa-globe"></i> Global Concierge</p>
+                            <p><i class="fas fa-phone"></i> +1 (800) 123-4567</p>
+                            <p><i class="fas fa-envelope"></i> stores@aurawatches.com</p>
+                            <p><i class="fas fa-clock"></i> 24/7 Concierge</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 AURA WATCHES. All Rights Reserved. | Luxury Boutiques Worldwide</p>
+            </div>
+        </div>
+    </footer>
+    <!-- FOOTER END -->
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Initialize map and store markers
+        let map;
+        let markers = [];
+
+        // Store coordinates for map
+        const storeLocations = [
+            { name: 'AURA Fifth Avenue', lat: 40.7580, lng: -73.9855, city: 'New York', address: '725 5th Avenue, NY 10022' },
+            { name: 'AURA Bond Street', lat: 51.5095, lng: -0.1395, city: 'London', address: '96 Regent Street, London W1B 5AE' },
+            { name: 'AURA Dubai Mall', lat: 25.1972, lng: 55.2794, city: 'Dubai', address: 'The Dubai Mall, Dubai' },
+            { name: 'AURA Champs-Élysées', lat: 48.8698, lng: 2.3079, city: 'Paris', address: '62 Avenue des Champs-Élysées' },
+            { name: 'AURA Ginza', lat: 35.6729, lng: 139.7631, city: 'Tokyo', address: '5-3-1 Ginza, Chuo-ku' },
+            { name: 'AURA Marina Bay', lat: 1.2838, lng: 103.8579, city: 'Singapore', address: '2 Bayfront Avenue' },
+            { name: 'AURA Service Center', lat: 47.3744, lng: 8.5415, city: 'Zurich', address: 'Bahnhofstrasse 45' },
+            { name: 'AURA Tsim Sha Tsui', lat: 22.2984, lng: 114.1722, city: 'Hong Kong', address: 'Shop 101, Canton Road' },
+            { name: 'AURA Via Montenapoleone', lat: 45.4673, lng: 9.1915, city: 'Milan', address: 'Via Montenapoleone, 12' }
+        ];
+
+        $(document).ready(function() {
+            
+            // ===== INITIALIZE AOS =====
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100
+            });
+
+            // ===== INITIALIZE MAP =====
+            initMap();
+
+            // ===== NAVBAR SCROLL EFFECT =====
+            $(window).scroll(function() {
+                if ($(this).scrollTop() > 50) {
+                    $('#navbar').addClass('scrolled');
+                    $('#backToTop').addClass('show');
+                } else {
+                    $('#navbar').removeClass('scrolled');
+                    $('#backToTop').removeClass('show');
+                }
+            });
+
+            // ===== BACK TO TOP =====
+            $('#backToTop').click(function() {
+                $('html, body').animate({scrollTop: 0}, 500);
+            });
+
+            // ===== SMOOTH SCROLL =====
+            $('a[href*="#"]').not('[href="#"]').click(function(event) {
+                if (location.pathname.replace(/^\//, '') === this.pathname.replace(/^\//, '') && location.hostname === this.hostname) {
+                    var target = $(this.hash);
+                    target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
+                    if (target.length) {
+                        event.preventDefault();
+                        $('html, body').animate({
+                            scrollTop: target.offset().top - 80
+                        }, 1000);
+                    }
+                }
+            });
+
+            // ===== STORE FILTER =====
+            $('.filter-btn').click(function() {
+                $('.filter-btn').removeClass('active');
+                $(this).addClass('active');
+                
+                const filter = $(this).data('filter');
+                
+                $('#loadingSpinner').addClass('show');
+                
+                setTimeout(function() {
+                    if (filter === 'all') {
+                        $('.store-item').show();
+                        showAllMarkers();
+                    } else if (filter === 'nearby') {
+                        findNearbyStores();
+                    } else {
+                        $('.store-item').hide();
+                        $(`.store-item[data-category="${filter}"]`).show();
+                        filterMarkersByCategory(filter);
+                    }
+                    
+                    updateStoreCount();
+                    $('#loadingSpinner').removeClass('show');
+                    showToast(`Showing ${filter} stores`);
+                }, 500);
+            });
+
+            // ===== SEARCH FUNCTION =====
+            $('#searchBtn').click(function() {
+                const searchTerm = $('#searchInput').val().toLowerCase();
+                
+                if (searchTerm === '') {
+                    showToast('Please enter a location');
+                    return;
+                }
+                
+                $('#loadingSpinner').addClass('show');
+                
+                setTimeout(function() {
+                    let found = false;
+                    $('.store-item').each(function() {
+                        const city = $(this).data('city');
+                        const country = $(this).data('country');
+                        const card = $(this);
+                        
+                        if (city.includes(searchTerm) || country.includes(searchTerm)) {
+                            card.show();
+                            found = true;
+                        } else {
+                            card.hide();
+                        }
+                    });
+                    
+                    if (!found) {
+                        showToast('No stores found in this location');
+                    }
+                    
+                    updateStoreCount();
+                    $('#loadingSpinner').removeClass('show');
+                }, 500);
+            });
+
+            // ===== ENTER KEY FOR SEARCH =====
+            $('#searchInput').keypress(function(e) {
+                if (e.which === 13) {
+                    $('#searchBtn').click();
+                }
+            });
+
+            // ===== NEWSLETTER FORM =====
+            $('#newsletterForm').submit(function(e) {
+                e.preventDefault();
+                const email = $('#newsletterEmail').val();
+                
+                if (email && isValidEmail(email)) {
+                    showToast('Thank you for subscribing to store updates!');
+                    this.reset();
+                } else {
+                    alert('Please enter a valid email address');
+                }
+            });
+
+            // ===== EMAIL VALIDATION =====
+            function isValidEmail(email) {
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return regex.test(email);
+            }
+
+            // ===== SHOW TOAST =====
+            window.showToast = function(message) {
+                $('#toastMessage').text(message);
+                $('#toastNotification').addClass('show');
+                
+                setTimeout(function() {
+                    $('#toastNotification').removeClass('show');
+                }, 3000);
+            };
+
+            // ===== UPDATE STORE COUNT =====
+            function updateStoreCount() {
+                const visibleCount = $('.store-item:visible').length;
+                $('.map-overlay p').html(`<i class="fas fa-store-alt"></i> ${visibleCount} Stores Found`);
+            }
+
+            // ===== INITIALIZE MAP =====
+            function initMap() {
+                map = L.map('storeMap').setView([20, 0], 2);
+                
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(map);
+                
+                // Add markers for all stores
+                storeLocations.forEach(store => {
+                    const marker = L.marker([store.lat, store.lng]).addTo(map);
+                    
+                    marker.bindPopup(`
+                        <div style="font-family: 'Montserrat', sans-serif;">
+                            <h4 style="color: #D4AF37; margin-bottom: 5px;">${store.name}</h4>
+                            <p style="color: #aaa; margin-bottom: 5px;">${store.address}</p>
+                            <p style="color: #fff; font-size: 12px;">Click for directions</p>
+                        </div>
+                    `);
+                    
+                    marker.on('click', function() {
+                        showToast(`Viewing ${store.name}`);
+                    });
+                    
+                    markers.push({
+                        marker: marker,
+                        city: store.city.toLowerCase()
+                    });
+                });
+            }
+
+            // ===== SHOW ALL MARKERS =====
+            window.showAllMarkers = function() {
+                markers.forEach(item => {
+                    map.addLayer(item.marker);
+                });
+            };
+
+            // ===== FILTER MARKERS BY CATEGORY =====
+            window.filterMarkersByCategory = function(category) {
+                // This is a simplified version - in real app, you'd match categories
+                markers.forEach(item => {
+                    map.removeLayer(item.marker);
+                });
+                
+                // For demo, show all markers
+                showAllMarkers();
+            };
+
+            // ===== FIND NEARBY STORES =====
+            window.findNearbyStores = function() {
+                showToast('Finding stores near your location...');
+                
+                // Simulate geolocation
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        const userLat = position.coords.latitude;
+                        const userLng = position.coords.longitude;
+                        
+                        map.setView([userLat, userLng], 10);
+                        
+                        // Add user marker
+                        L.marker([userLat, userLng], {
+                            icon: L.divIcon({
+                                className: 'user-marker',
+                                html: '<i class="fas fa-user" style="color: #D4AF37; font-size: 24px;"></i>'
+                            })
+                        }).addTo(map).bindPopup('Your location').openPopup();
+                        
+                        showToast('Showing stores near you');
+                    });
+                } else {
+                    showToast('Geolocation not supported');
+                }
+            };
+
+            // ===== GET DIRECTIONS =====
+            window.getDirections = function(lat, lng, storeName) {
+                const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&destination_place_id=${encodeURIComponent(storeName)}`;
+                window.open(url, '_blank');
+                showToast(`Getting directions to ${storeName}`);
+            };
+
+            // ===== VIEW STORE DETAILS =====
+            window.viewStoreDetails = function(storeId) {
+                showToast(`Viewing details for ${storeId} store`);
+            };
+
+            // ===== FILTER STORES FROM FOOTER =====
+            window.filterStores = function(city) {
+                $('.filter-btn').removeClass('active');
+                $('.store-item').hide();
+                $(`.store-item[data-city="${city}"]`).show();
+                updateStoreCount();
+                showToast(`Showing stores in ${city}`);
+                
+                // Scroll to stores section
+                $('html, body').animate({
+                    scrollTop: $('#stores').offset().top - 100
+                }, 500);
+            };
+
+            // ===== CART FUNCTIONALITY =====
+            let cartCount = 0;
+            $('#cartIcon').click(function(e) {
+                e.preventDefault();
+                cartCount++;
+                $('#cartCount').text(cartCount);
+                showToast('Item added to cart');
+            });
+
+            // ===== WISHLIST =====
+            $('#wishlistIcon').click(function(e) {
+                e.preventDefault();
+                showToast('Store added to wishlist');
+            });
+
+            // ===== SEARCH TOGGLE =====
+            $('#searchToggle').click(function(e) {
+                e.preventDefault();
+                $('#searchInput').focus();
+            });
+
+            // ===== USER ICON =====
+            $('#userIcon').click(function(e) {
+                e.preventDefault();
+                showToast('Account features coming soon');
+            });
+
+            // ===== STORE CARDS CLICK =====
+            $('.store-card').click(function(e) {
+                if (!$(e.target).is('a') && !$(e.target).is('i') && !$(e.target).is('button')) {
+                    const storeName = $(this).find('h3').text();
+                    showToast(`Viewing ${storeName}`);
+                }
+            });
+
+            // ===== ACTIVE NAV LINK =====
+            $(window).scroll(function() {
+                const scrollDistance = $(window).scrollTop();
+                
+                $('section').each(function(i) {
+                    if ($(this).position().top <= scrollDistance + 100) {
+                        $('.navbar-nav a.active').removeClass('active');
+                        $('.navbar-nav a').eq(i).addClass('active');
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
